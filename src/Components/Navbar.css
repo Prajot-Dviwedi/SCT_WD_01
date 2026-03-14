@@ -1,0 +1,125 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 25px 0;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    z-index: 1000;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 1. SCROLL EFFECT */
+.navbar.scrolled {
+    background-color: rgba(18, 18, 18, 0.95);
+    padding: 15px 0;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 2. WHOLE NAV HOVER */
+.navbar:hover {
+    transform: scale(1.01);
+    background-color: rgba(45, 45, 45, 0.9);
+}
+
+.nav-container {
+    width: 85%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #00d4ff;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+/* 3. INDIVIDUAL LINK HOVER */
+.nav-links a:not(.nav-cta) {
+    color: #bbb;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:not(.nav-cta):hover {
+    transform: scale(1.2);
+    color: #fff;
+}
+
+/* 4. NAVBAR CONTACT BUTTON */
+.nav-cta {
+    background-color: #00d4ff;
+    color: #000 !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease !important;
+}
+
+.nav-cta:hover {
+    transform: scale(1.1) !important;
+    background-color: #ffffff !important;
+}
+
+/* MOBILE MENU */
+.menu-icon {
+    display: none;
+}
+
+@media (max-width: 850px) {
+    .menu-icon {
+        display: block;
+        cursor: pointer;
+    }
+
+    .menu-icon div {
+        width: 25px;
+        height: 3px;
+        background: white;
+        margin: 5px;
+        transition: 0.4s;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100vh;
+        background: #111;
+        flex-direction: column;
+        justify-content: center;
+        transition: 0.5s;
+    }
+
+    .nav-links.mobile-active {
+        left: 0;
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+}
